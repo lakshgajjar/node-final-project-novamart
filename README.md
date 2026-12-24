@@ -1,1 +1,0 @@
-# node-final-project-novamart
