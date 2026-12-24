@@ -1,0 +1,13 @@
+import { Navbar, NavbarBrand, NavbarCollapse, NavbarLink, NavbarToggle, Button, Dropdown, DropdownHeader, DropdownItem, DropdownDivider, Avatar } from "flowbite-react";
+import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+export default function AppNavbar() {
+  const { user, isAuthenticated, logout } = useAuth();
+  const location = useLocation();
+  const navClass = (path) => location.pathname === path ? "text-orange-600! font-bold bg-transparent!" : "text-slate-600! hover:text-orange-600! font-semibold";
+  return <Navbar fluid className="site-navbar sticky top-0 z-50 px-4 sm:px-6 lg:px-8">
+    <NavbarBrand as={Link} to="/" className="flex items-center gap-3"><div className="brand-mark">N</div><div className="leading-tight"><span className="block text-xl font-black tracking-tight text-slate-900">NovaMart</span><span className="hidden sm:block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Everyday, elevated</span></div></NavbarBrand>
+    <div className="flex md:order-2 items-center gap-2 sm:gap-3"><Link to="/cart" className="nav-cart" aria-label="View shopping cart"><svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" /></svg><span className="hidden sm:inline">Cart</span></Link>
+    {isAuthenticated ? <Dropdown arrowIcon={false} inline label={<Avatar alt={user?.name || "User"} placeholderInitials={user?.name ? user.name.slice(0,2).toUpperCase() : "U"} rounded size="sm" className="cursor-pointer" />}><DropdownHeader><span className="block text-sm font-semibold text-gray-900">{user?.name}</span><span className="block truncate text-xs font-medium text-gray-500">{user?.email}</span></DropdownHeader><DropdownItem as={Link} to="/cart">My Shopping Cart</DropdownItem><DropdownDivider /><DropdownItem onClick={logout} className="text-red-600 font-medium">Sign out</DropdownItem></Dropdown> : <div className="flex items-center gap-2"><Button as={Link} to="/login" color="light" size="sm" className="nav-login">Log in</Button><Button as={Link} to="/register" color="dark" size="sm" className="nav-register">Get started</Button></div>}
+    <NavbarToggle className="text-slate-600 hover:bg-slate-100" /></div><NavbarCollapse><NavbarLink as={Link} to="/" active={location.pathname === "/"} className={navClass("/")}>Discover</NavbarLink><NavbarLink as={Link} to="/cart" active={location.pathname === "/cart"} className={navClass("/cart")}>Shopping cart</NavbarLink></NavbarCollapse></Navbar>;
+}
